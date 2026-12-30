@@ -1,0 +1,36 @@
+# =============================================================================
+# Contrôle des versions des eggs
+# -----------------------------------------------------------------------------
+# Échoue si un egg (son JSON ou ses fichiers de docker/) a changé sans nouveau
+# numéro dans versions.json, ou si un numéro baisse.
+# Marche à suivre : docs/mise-a-jour-eggs.md
+# =============================================================================
+
+name: Versions des eggs
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Contrôler les numéros
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Branche neuve ou historique réécrit : comparer à main.
+          if ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            BASE=origin/main
+          fi
+          python3 tools/versions.py --check --base "$BASE"

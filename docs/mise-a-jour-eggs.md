@@ -78,3 +78,27 @@ nouvelles versions de cloudflared.
 - **Tagger par sha** : chaque build pousse `:latest` + `:<sha>` pour pouvoir
   revenir en arrière.
 - **Rétention Harbor** : purger les anciens tags pour ne pas remplir le quota.
+
+## Publier une nouvelle version d'un egg
+
+Chaque egg a un numéro dans [versions.json](../versions.json). Le panel
+d'administration le lit pour signaler les applications NeoDactyl en retard.
+
+1. Modifier l'egg, ou un de ses fichiers dans `docker/`.
+2. Noter le nouveau numéro et les nouvelles empreintes :
+
+   ```bash
+   python3 tools/versions.py --bump neodactyl-nodejs 1.0.1
+   ```
+
+   - `1.0.1` : correction sans effet sur le client.
+   - `1.1.0` : ajout, par exemple une version du langage.
+   - `2.0.0` : changement qui peut casser une application existante.
+3. Contrôler : `python3 tools/versions.py --check`. La CI refuse un egg changé
+   sans nouveau numéro.
+4. **Eggs NeoDactyl seulement** : dans le dépôt du dashboard, lancer
+   `php tools/eggs_pull.php`, puis committer et déployer. La boutique vend sa
+   propre copie de l'egg : sans cette étape, elle garde l'ancienne version.
+
+Nouvel egg : ajouter son entrée dans `versions.json` avec des empreintes vides
+(`""`), puis lancer `--bump`.

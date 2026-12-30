@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "eggs": {
+    "neodactyl-nodejs": {
+      "name": "Node.js NeoDactyl",
+      "target": "neodactyl",
+      "version": "1.0.0",
+      "files": {
+        "eggs/neodactyl/nodejs.json": "989ee6235ed95c27ddc94e643989520d90afdc0b8fad7c1eac8982f2590e7243"
+      }
+    },
+    "neodactyl-python": {
+      "name": "Python NeoDactyl",
+      "target": "neodactyl",
+      "version": "1.0.0",
+      "files": {
+        "eggs/neodactyl/python.json": "0781af85b908889981e5ad473a69973bdc7d69fabd31e792b093eb7e7673f9e2"
+      }
+    },
+    "nodejs": {
+      "name": "Node.js NeoHeberg",
+      "target": "pterodactyl",
+      "version": "1.0.0",
+      "files": {
+        "eggs/nodejs.json": "aea656b507ae6b0484cc004a4192ba222dc1cf0885629f1c8bf95e33865451f4",
+        "docker/nodejs/Dockerfile": "7dbde549ecb76da9d471401f7a4e4ee8f013a8f7b3924c9bde18bfc4bccaf358",
+        "docker/nodejs/docker-entrypoint.sh": "2729546c3c666d6d53db1b4393e79523b3bc05731bbebe7638a843f7ff7d6e11",
+        "docker/nodejs/setup.sh": "0dcc3aa0ec6f39203d16c4abcda03a5311d9c787e157ff40d11f4d1dade66d6a",
+        "docker/nodejs/start.sh": "bd43db27f82a5543fa3fa226cf0052a4a73f4a1316a0dcf389a28a9d4a190e48",
+        "docker/nodejs/versions.txt": "12e57be4d3b03a6f1803810575aa0c6bd06c672161cb5751f8edc1ba3cbae0ab"
+      }
+    },
+    "libretranslate": {
+      "name": "LibreTranslate NeoHeberg",
+      "target": "pterodactyl",
+      "version": "1.0.0",
+      "files": {
+        "eggs/libretranslate.json": "a6b657aa7399ad5a3c17bbcaf705a5673686a2a009cfebd2c14f8777a3f1d547",
+        "docker/libretranslate/Dockerfile": "ce05577080cbff673f35cc405fd98640aea2288c13301d8024a407961771f448",
+        "docker/libretranslate/docker-entrypoint.sh": "1bd32a76fd119c171cebe988b5ba744ce8c1f9fb7c7a5b7f5ab50704e5992c50",
+        "docker/libretranslate/lt_run.py": "f0dbe88072ac6ce58b669709878719a4a1ee0be0e8e0a9f3556699c97926736b",
+        "docker/libretranslate/models.py": "ccba867b7d2040f5e5dbbcf0c84a69e8272bb2f3dce576881ea1a8a410a78390",
+        "docker/libretranslate/start.sh": "c8b1c508a4fd6b18289d52fd51fa6b453373dfdb24d4aa64ef2861344439d9d8",
+        "docker/libretranslate/tunnel.sh": "913366a2ca9e1036c38c41c1a48888b750593607891df03e3a1704abb2b95d9c"
+      }
+    },
+    "python": {
+      "name": "Python-Universal",
+      "target": "pterodactyl",
+      "version": "1.0.0",
+      "files": {
+        "eggs/python.json": "5aefdc5c22f62113db6318b30dea6c8fff433a8a316608dc39aa56563ca50322"
+      }
+    },
+    "minecraft-vanilla": {
+      "name": "Minecraft Vanilla",
+      "target": "pterodactyl",
+      "version": "1.0.0",
+      "files": {
+        "eggs/minecraft-vanilla.json": "221156da3e863a2e6e9a0e8a6546786fe61a07237b48116df94b66689052472b"
+      }
+    }
+  }
+}

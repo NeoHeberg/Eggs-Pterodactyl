@@ -6,6 +6,9 @@
 | **Python**            | [YajTPG](https://github.com/YajTPG)           | Egg python créé par YajTPG                                                                                                    | [MIT](https://github.com/YajTPG/pterodactyl-eggs/blob/universal/LICENSE)              |
 | **Node.js NeoHeberg** | Axel Lalaut & Slownover                       | Egg Node.js avec setup interactif au premier démarrage (type de service + version 12 à 24), versions installées via fnm, image runtime légère sur le registry Harbor. | **Utilisation libre, modification interdite sans accord – Propriété NeoHeberg**       |
 | **LibreTranslate NeoHeberg** | Axel Lalaut & Slownover | Egg [LibreTranslate](https://libretranslate.com) (API de traduction auto-hébergée) avec Cloudflare Tunnel intégré et mise à jour automatique de cloudflared, image runtime sur le registry Harbor. | **Utilisation libre, modification interdite sans accord – Propriété NeoHeberg**       |
+| **Node.js NeoDactyl** et **Python NeoDactyl** | Slownover | Eggs vendus sur NeoDactyl (`eggs/neodactyl/`) : une image par version du langage. Le dashboard en embarque une copie. | Propriété NeoHeberg ; images [yolks](https://github.com/pelican-eggs/yolks) (MIT) |
+
+Le numéro de version de chaque egg est dans [versions.json](versions.json). Pour en publier une nouvelle : [docs/mise-a-jour-eggs.md](docs/mise-a-jour-eggs.md#publier-une-nouvelle-version-dun-egg).
 
 ---
 
