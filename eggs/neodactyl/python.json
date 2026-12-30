@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-31T00:00:00+00:00",
+  "name": "Python NeoDactyl",
+  "author": "slownover@neoheberg.fr",
+  "description": "Application Python sur NeoDactyl. Le client choisit sa version à la création, puis la change depuis sa page : une image par version. Un petit serveur web est posé si main.py manque.",
+  "features": null,
+  "docker_images": {
+    "Python 3.12": "ghcr.io/parkervcp/yolks:python_3.12",
+    "Python 3.11": "ghcr.io/parkervcp/yolks:python_3.11",
+    "Python 3.10": "ghcr.io/parkervcp/yolks:python_3.10",
+    "Python 3.9": "ghcr.io/parkervcp/yolks:python_3.9"
+  },
+  "file_denylist": [],
+  "startup": "{{STARTUP_CMD}} && {{SECOND_CMD}}",
+  "config": {
+    "files": "{}",
+    "startup": "{}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "set -e\ncd /mnt/server\n[ -e main.py ] || cat > main.py <<'NHEOF'\nimport os\nimport signal\nimport sys\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\n\n\nclass Page(BaseHTTPRequestHandler):\n    def do_GET(self):\n        body = \"Ton application fonctionne.\".encode()\n        self.send_response(200)\n        self.send_header(\"Content-Type\", \"text/plain; charset=utf-8\")\n        self.send_header(\"Content-Length\", str(len(body)))\n        self.end_headers()\n        self.wfile.write(body)\n\n    def log_message(self, *args):\n        pass\n\n\nfor name in (signal.SIGINT, signal.SIGTERM):\n    signal.signal(name, lambda *_: sys.exit(0))\n\nport = int(os.environ.get(\"SERVER_PORT\") or 3000)\nserver = ThreadingHTTPServer((\"0.0.0.0\", port), Page)\nprint(f\"Application prête sur le port {port} : remplace main.py par ton code.\", flush=True)\nserver.serve_forever()\nNHEOF\n[ -e requirements.txt ] || : > requirements.txt\n",
+      "container": "ghcr.io/parkervcp/yolks:python_3.12",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Première commande",
+      "description": "Lancée avant le programme, par exemple pour installer les dépendances.",
+      "env_variable": "STARTUP_CMD",
+      "default_value": "pip install -r requirements.txt",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:4096",
+      "field_type": "text"
+    },
+    {
+      "name": "Commande principale",
+      "description": "Lance le programme.",
+      "env_variable": "SECOND_CMD",
+      "default_value": "python main.py",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:4096",
+      "field_type": "text"
+    }
+  ]
+}

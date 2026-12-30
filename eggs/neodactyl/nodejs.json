@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-31T00:00:00+00:00",
+  "name": "Node.js NeoDactyl",
+  "author": "slownover@neoheberg.fr",
+  "description": "Application Node.js sur NeoDactyl. Le client choisit sa version à la création, puis la change depuis sa page : une image par version. Un petit serveur web est posé si index.js manque.",
+  "features": null,
+  "docker_images": {
+    "Node.js 24": "ghcr.io/pelican-eggs/yolks:nodejs_24",
+    "Node.js 22 (LTS)": "ghcr.io/pelican-eggs/yolks:nodejs_22",
+    "Node.js 20": "ghcr.io/parkervcp/yolks:nodejs_20",
+    "Node.js 18": "ghcr.io/parkervcp/yolks:nodejs_18"
+  },
+  "file_denylist": [],
+  "startup": "if [[ ! -z ${NODE_PACKAGES} ]]; then /usr/local/bin/npm install ${NODE_PACKAGES}; fi; if [[ ! -z ${UNNODE_PACKAGES} ]]; then /usr/local/bin/npm uninstall ${UNNODE_PACKAGES}; fi; if [ -f /home/container/package.json ]; then /usr/local/bin/npm install; fi; /usr/local/bin/node \"/home/container/${MAIN_FILE}\"",
+  "config": {
+    "files": "{}",
+    "startup": "{}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "set -e\ncd /mnt/server\n[ -e index.js ] || cat > index.js <<'NHEOF'\nconst http = require('http');\nconst port = Number(process.env.SERVER_PORT) || 3000;\n\nhttp.createServer((req, res) => {\n    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });\n    res.end('Ton application fonctionne.');\n}).listen(port, '0.0.0.0', () => console.log(`Application prête sur le port ${port} : remplace index.js par ton code.`));\n\nfor (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(0));\nNHEOF\n",
+      "container": "ghcr.io/pelican-eggs/yolks:nodejs_24",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Fichier principal",
+      "description": "Fichier lancé au démarrage.",
+      "env_variable": "MAIN_FILE",
+      "default_value": "index.js",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:255",
+      "field_type": "text"
+    },
+    {
+      "name": "Paquets à installer",
+      "description": "Paquets npm installés à chaque démarrage, séparés par des espaces.",
+      "env_variable": "NODE_PACKAGES",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:4096",
+      "field_type": "text"
+    },
+    {
+      "name": "Paquets à retirer",
+      "description": "Paquets npm retirés à chaque démarrage, séparés par des espaces.",
+      "env_variable": "UNNODE_PACKAGES",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:4096",
+      "field_type": "text"
+    }
+  ]
+}
